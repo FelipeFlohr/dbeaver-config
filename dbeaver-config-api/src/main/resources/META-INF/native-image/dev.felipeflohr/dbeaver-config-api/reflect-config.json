@@ -70,5 +70,41 @@
     "allDeclaredConstructors": true,
     "allDeclaredMethods": true,
     "allDeclaredFields": true
+  },
+  {
+    "name": "dev.felipeflohr.dbeaverconfig.data.workspace.DBeaverProject",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "dev.felipeflohr.dbeaverconfig.data.datasource.DBeaverSSHJumpServer",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "dev.felipeflohr.dbeaverconfig.data.auth.DBeaverAuthConnection",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "dev.felipeflohr.dbeaverconfig.data.auth.DBeaverAuthConnectionData",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "dev.felipeflohr.dbeaverconfig.data.auth.DBeaverAuthSSHTunnel",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "dev.felipeflohr.dbeaverconfig.data.auth.DBeaverAuthJumpServer",
+    "allDeclaredConstructors": true,
+    "allDeclaredMethods": true,
+    "allDeclaredFields": true
   }
 ]
