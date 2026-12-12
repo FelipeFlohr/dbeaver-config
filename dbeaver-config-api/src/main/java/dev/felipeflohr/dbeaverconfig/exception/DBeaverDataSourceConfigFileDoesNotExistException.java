@@ -11,7 +11,7 @@ public class DBeaverDataSourceConfigFileDoesNotExistException extends DBeaverCon
     private final Path configFile;
 
     public DBeaverDataSourceConfigFileDoesNotExistException(Path configFile) {
-        super("The credentials config file does not exist at \"%s\"".formatted(configFile.toAbsolutePath()));
+        super("The data sources file does not exist at \"%s\"".formatted(configFile.toAbsolutePath()));
         this.configFile = configFile;
     }
 }

@@ -17,6 +17,7 @@ import java.util.Comparator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Slf4j
 @NullMarked
@@ -62,6 +63,13 @@ class DBeaverDataSourceConfigTest {
         DBeaverDataSourceConfig config = DBeaverDataSourceConfig.ofDefault();
 
         assertEquals(expected, config.getDataSourcesFilePath());
+    }
+
+    @Test
+    void messageNamesTheDataSourcesFile() {
+        DBeaverDataSourceConfigFileDoesNotExistException ex = new DBeaverDataSourceConfigFileDoesNotExistException(Path.of("data-sources.json"));
+
+        assertTrue(ex.getMessage().startsWith("The data sources file does not exist at"));
     }
 
     @Test
