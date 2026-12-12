@@ -17,7 +17,7 @@ It is part of the [DBeaver MCP](https://github.com/FelipeFlohr/dbeaver-mcp) proj
 | `DBeaverDataSource` | `DBeaverDataSourceImpl` | One `data-sources*.json` file: connections with host, port, database, configuration type, driver and provider properties, folder, saved-password flag and SSH tunnel (including jump servers). |
 | `DBeaverCipher` | `DBeaverCipherImpl` | One `credentials-config.json`, decrypted: connection user and password, SSH tunnel user and password and each jump server's password. |
 | `DBeaverDriver` | `DBeaverDriverImpl` | `drivers.xml`: drivers customized or downloaded by DBeaver, with their resolved jar paths. |
-| `DBeaverInstallation` | `DBeaverInstallationImpl` | The DBeaver installation folder (first default candidate of the operating system, or an explicit one) and the drivers declared in the `plugin.xml` of its `org.jkiss.dbeaver.ext.*` plugins. |
+| `DBeaverInstallation` | `DBeaverInstallationImpl` | The DBeaver installation folder (first default candidate of the operating system, or an explicit one) and the drivers declared in the `plugin.xml` of its `org.jkiss.dbeaver.ext.*` plugins. Legacy driver ids declared without a driver class are left out. |
 
 `DBeaverDrivers.mergedWith(overrides)` combines the built-in drivers with `drivers.xml`: fields set in `drivers.xml` win and its libraries supply the jars.
 

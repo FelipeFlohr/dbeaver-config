@@ -8,8 +8,10 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class BuiltInDriversReaderTest {
@@ -60,6 +62,32 @@ class BuiltInDriversReaderTest {
                 """);
 
         assertEquals("com.mysql.jdbc.Driver", mysql3(reader.read(plugins)).getDriverClassName());
+    }
+
+    @Test
+    void referenceThatNeverGetsADefinitionIsLeftOut() throws Exception {
+        PluginJars.pack(plugins, "org.jkiss.dbeaver.ext.legacy", """
+                <plugin>
+                    <extension point="org.jkiss.dbeaver.dataSourceProvider">
+                        <datasource id="legacy">
+                            <drivers>
+                                <driver id="legacy-stub"/>
+                            </drivers>
+                        </datasource>
+                        <datasource id="mixed">
+                            <drivers>
+                                <driver id="mixed-stub"/>
+                                <driver id="mixed-full" class="com.example.Driver"/>
+                            </drivers>
+                        </datasource>
+                    </extension>
+                </plugin>
+                """);
+
+        DBeaverDrivers drivers = reader.read(plugins);
+
+        assertFalse(drivers.getProviders().containsKey("legacy"));
+        assertEquals(Set.of("mixed-full"), drivers.getProviders().get("mixed").getDrivers().keySet());
     }
 
     @Test

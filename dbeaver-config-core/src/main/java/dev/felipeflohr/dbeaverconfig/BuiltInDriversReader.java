@@ -38,7 +38,13 @@ final class BuiltInDriversReader {
         for (Path plugin : extensionPlugins(pluginsFolder)) {
             readPlugin(plugin, providers);
         }
+        dropUndefinedReferences(providers);
         return new DBeaverDrivers(providers);
+    }
+
+    private static void dropUndefinedReferences(Map<String, DBeaverDriverProvider> providers) {
+        providers.values().forEach(provider -> provider.getDrivers().values().removeIf(BuiltInDriversReader::isReference));
+        providers.values().removeIf(provider -> provider.getDrivers().isEmpty());
     }
 
     private static List<Path> extensionPlugins(Path pluginsFolder) throws DBeaverConfigException {
