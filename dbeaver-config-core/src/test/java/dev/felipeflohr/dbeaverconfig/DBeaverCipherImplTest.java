@@ -10,6 +10,7 @@ import dev.felipeflohr.dbeaverconfig.exception.DBeaverFailedToReadCredentialsFro
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junitpioneer.jupiter.RestoreSystemProperties;
+import org.junitpioneer.jupiter.SetSystemProperty;
 import tools.jackson.databind.ObjectMapper;
 
 import javax.crypto.Cipher;
@@ -78,6 +79,7 @@ class DBeaverCipherImplTest {
         assertNull(sshTunnel.getPassword());
     }
 
+    @SetSystemProperty(key = "os.name", value = "Linux")
     @RestoreSystemProperties
     @Test
     void decryptsConnectionsAuthenticationFromDefaultLocation(@TempDir Path home) throws Exception {

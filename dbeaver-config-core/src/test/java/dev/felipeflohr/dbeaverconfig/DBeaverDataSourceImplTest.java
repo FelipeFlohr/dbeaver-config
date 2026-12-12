@@ -10,6 +10,7 @@ import dev.felipeflohr.dbeaverconfig.exception.DBeaverFailedToReadDataSourcesFro
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junitpioneer.jupiter.RestoreSystemProperties;
+import org.junitpioneer.jupiter.SetSystemProperty;
 import tools.jackson.databind.ObjectMapper;
 
 import java.nio.file.Files;
@@ -138,6 +139,7 @@ class DBeaverDataSourceImplTest {
                 Objects.requireNonNull(connection.getConfiguration().getHandlers()).getSshTunnel()).getProperties();
     }
 
+    @SetSystemProperty(key = "os.name", value = "Linux")
     @RestoreSystemProperties
     @Test
     void parsesDataSourcesFromDefaultLocation(@TempDir Path home) throws Exception {
