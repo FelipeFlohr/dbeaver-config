@@ -1,0 +1,59 @@
+{
+  "folders": {
+    "Clientes": {},
+    "Clientes/ACME": {
+      "parent": "Clientes"
+    }
+  },
+  "connections": {
+    "postgres-manual": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "Manual Postgres",
+      "save-password": true,
+      "folder": "Clientes/ACME",
+      "configuration": {
+        "host": "db.example.com",
+        "port": "5432",
+        "database": "sales",
+        "url": "jdbc:postgresql://db.example.com:5432/sales",
+        "configurationType": "MANUAL",
+        "type": "dev",
+        "properties": {
+          "ssl": "true"
+        },
+        "auth-model": "native"
+      }
+    },
+    "postgres-url": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "URL Postgres",
+      "save-password": false,
+      "configuration": {
+        "url": "jdbc:postgresql://url.example.com:5433/reports",
+        "configurationType": "URL",
+        "type": "dev"
+      }
+    },
+    "oracle-sid": {
+      "provider": "oracle",
+      "driver": "oracle_thin",
+      "name": "Oracle SID",
+      "save-password": true,
+      "configuration": {
+        "host": "oracle.example.com",
+        "port": "1521",
+        "database": "XE",
+        "server": "oracle-server",
+        "url": "jdbc:oracle:thin:@oracle.example.com:1521:XE",
+        "configurationType": "MANUAL",
+        "type": "prod",
+        "provider-properties": {
+          "@dbeaver-sid-service@": "SID"
+        },
+        "auth-model": "oracle_native"
+      }
+    }
+  }
+}

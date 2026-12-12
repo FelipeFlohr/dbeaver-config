@@ -1,0 +1,14 @@
+{
+  "connections": {
+    "postgres-manual": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "Same Id In Another File",
+      "configuration": {
+        "url": "jdbc:postgresql://other.example.com:5432/other",
+        "configurationType": "URL",
+        "type": "dev"
+      }
+    }
+  }
+}
