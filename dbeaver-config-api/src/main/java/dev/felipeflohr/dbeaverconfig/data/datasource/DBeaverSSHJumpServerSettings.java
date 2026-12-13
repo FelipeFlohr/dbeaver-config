@@ -19,15 +19,14 @@ final class DBeaverSSHJumpServerSettings {
 
     private final Map<Integer, Map<String, Object>> settingsByIndex = new TreeMap<>();
 
-    boolean accept(String key, @Nullable Object value) {
+    void accept(String key, @Nullable Object value) {
         Matcher matcher = INDEXED_KEY.matcher(key);
         if (!matcher.matches() || value == null) {
-            return false;
+            return;
         }
         settingsByIndex
                 .computeIfAbsent(Integer.parseInt(matcher.group(1)), index -> new TreeMap<>())
                 .put(matcher.group(2), value);
-        return true;
     }
 
     Stream<DBeaverSSHJumpServer> enabledJumpServers(@Nullable Integer declaredCount) {
