@@ -31,4 +31,12 @@ public class DBeaverDriverConfig {
                 DBeaverDirectoryProvider.getDefaultDriversHomeDirectory()
         );
     }
+
+    public static DBeaverDriverConfig ofDefaultWithDbeaverHome(@Nullable Path dbeaverHome) {
+        return new DBeaverDriverConfig(
+                DBeaverDirectoryProvider.getDefaultDriversFilePath(),
+                DBeaverDirectoryProvider.getDefaultDriversHomeDirectory(),
+                dbeaverHome
+        );
+    }
 }

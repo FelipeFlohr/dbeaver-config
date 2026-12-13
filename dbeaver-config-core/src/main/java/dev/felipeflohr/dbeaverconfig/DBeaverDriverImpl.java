@@ -12,7 +12,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamConstants;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
@@ -63,7 +62,7 @@ public class DBeaverDriverImpl implements DBeaverDriver {
 
         XMLStreamReader reader = null;
         try (InputStream inputStream = Files.newInputStream(driversFilePath)) {
-            reader = createReader(inputStream);
+            reader = SecureXml.reader(inputStream);
             return read(reader, config);
         } catch (IOException | XMLStreamException e) {
             throw new DBeaverFailedToReadDriversFromXmlException(driversFilePath, e);
@@ -75,13 +74,6 @@ public class DBeaverDriverImpl implements DBeaverDriver {
     @Override
     public DBeaverDrivers getDrivers() throws DBeaverConfigException {
         return getDrivers(DBeaverDriverConfig.ofDefault());
-    }
-
-    private XMLStreamReader createReader(InputStream inputStream) throws XMLStreamException {
-        XMLInputFactory factory = XMLInputFactory.newInstance();
-        factory.setProperty(XMLInputFactory.SUPPORT_DTD, false);
-        factory.setProperty(XMLInputFactory.IS_SUPPORTING_EXTERNAL_ENTITIES, false);
-        return factory.createXMLStreamReader(inputStream);
     }
 
     private DBeaverDrivers read(XMLStreamReader reader, DBeaverDriverConfig config) throws XMLStreamException {

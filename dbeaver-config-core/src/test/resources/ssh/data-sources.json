@@ -1,0 +1,257 @@
+{
+  "folders": {},
+  "connections": {
+    "postgres-ssh-password": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "Postgres SSH Password",
+      "save-password": true,
+      "configuration": {
+        "host": "db.internal.test",
+        "port": "5432",
+        "database": "app",
+        "url": "jdbc:postgresql://db.internal.test:5432/app",
+        "configurationType": "MANUAL",
+        "type": "dev",
+        "auth-model": "native",
+        "handlers": {
+          "ssh_tunnel": {
+            "type": "TUNNEL",
+            "enabled": true,
+            "save-password": true,
+            "properties": {
+              "host": "ssh1.example.test",
+              "port": 22,
+              "authType": "PASSWORD",
+              "implementation": "sshj"
+            }
+          }
+        }
+      }
+    },
+    "postgres-ssh-key": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "Postgres SSH Key",
+      "save-password": true,
+      "configuration": {
+        "host": "db.internal.test",
+        "port": "5432",
+        "database": "app",
+        "url": "jdbc:postgresql://db.internal.test:5432/app",
+        "configurationType": "MANUAL",
+        "type": "dev",
+        "auth-model": "native",
+        "handlers": {
+          "ssh_tunnel": {
+            "type": "TUNNEL",
+            "enabled": true,
+            "save-password": true,
+            "properties": {
+              "host": "ssh2.example.test",
+              "port": 22,
+              "authType": "PUBLIC_KEY",
+              "keyPath": "C:\\keys\\id_ed25519",
+              "implementation": "sshj"
+            }
+          }
+        }
+      }
+    },
+    "postgres-ssh-key-passphrase": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "Postgres SSH Key With Passphrase",
+      "save-password": true,
+      "configuration": {
+        "host": "db.internal.test",
+        "port": "5432",
+        "database": "app",
+        "url": "jdbc:postgresql://db.internal.test:5432/app",
+        "configurationType": "MANUAL",
+        "type": "dev",
+        "auth-model": "native",
+        "handlers": {
+          "ssh_tunnel": {
+            "type": "TUNNEL",
+            "enabled": true,
+            "save-password": true,
+            "properties": {
+              "host": "ssh3.example.test",
+              "port": 2222,
+              "authType": "PUBLIC_KEY",
+              "keyPath": "C:\\keys\\id_rsa_protected",
+              "implementation": "sshj"
+            }
+          }
+        }
+      }
+    },
+    "postgres-ssh-agent": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "Postgres SSH Agent",
+      "save-password": true,
+      "configuration": {
+        "host": "db.internal.test",
+        "port": "5432",
+        "database": "app",
+        "url": "jdbc:postgresql://db.internal.test:5432/app",
+        "configurationType": "MANUAL",
+        "type": "dev",
+        "auth-model": "native",
+        "handlers": {
+          "ssh_tunnel": {
+            "type": "TUNNEL",
+            "enabled": true,
+            "save-password": true,
+            "properties": {
+              "host": "ssh4.example.test",
+              "port": 22,
+              "authType": "AGENT",
+              "implementation": "sshj"
+            }
+          }
+        }
+      }
+    },
+    "postgres-ssh-jump-servers": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "Postgres SSH Two Jump Servers",
+      "save-password": true,
+      "configuration": {
+        "host": "db.internal.test",
+        "port": "5432",
+        "database": "app",
+        "url": "jdbc:postgresql://db.internal.test:5432/app",
+        "configurationType": "MANUAL",
+        "type": "prod",
+        "auth-model": "native",
+        "handlers": {
+          "ssh_tunnel": {
+            "type": "TUNNEL",
+            "enabled": true,
+            "save-password": true,
+            "properties": {
+              "jumpServer.count": 2,
+              "jumpServer0.enabled": true,
+              "jumpServer0.host": "jump1.example.test",
+              "jumpServer0.port": 22,
+              "jumpServer0.name": "jumper1",
+              "jumpServer0.authType": "PUBLIC_KEY",
+              "jumpServer0.keyPath": "C:\\keys\\jump1_ed25519",
+              "jumpServer1.enabled": true,
+              "jumpServer1.host": "jump2.example.test",
+              "jumpServer1.port": 2200,
+              "jumpServer1.name": "jumper2",
+              "jumpServer1.authType": "PASSWORD",
+              "host": "ssh5.example.test",
+              "port": 22,
+              "authType": "PASSWORD",
+              "implementation": "sshj"
+            }
+          }
+        }
+      }
+    },
+    "postgres-ssh-disabled-jump": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "Postgres SSH Disabled Jump Server",
+      "save-password": true,
+      "configuration": {
+        "host": "db.internal.test",
+        "port": "5432",
+        "database": "app",
+        "url": "jdbc:postgresql://db.internal.test:5432/app",
+        "configurationType": "MANUAL",
+        "type": "dev",
+        "auth-model": "native",
+        "handlers": {
+          "ssh_tunnel": {
+            "type": "TUNNEL",
+            "enabled": true,
+            "save-password": true,
+            "properties": {
+              "jumpServer0.enabled": false,
+              "jumpServer0.host": "unused.example.test",
+              "jumpServer0.port": 22,
+              "jumpServer0.authType": "PASSWORD",
+              "host": "ssh6.example.test",
+              "port": 22,
+              "authType": "PASSWORD",
+              "implementation": "sshj"
+            }
+          }
+        }
+      }
+    },
+    "oracle-sid": {
+      "provider": "oracle",
+      "driver": "oracle_thin",
+      "name": "Oracle SID",
+      "save-password": true,
+      "configuration": {
+        "host": "oracle.example.test",
+        "port": "1521",
+        "database": "XE",
+        "url": "jdbc:oracle:thin:@oracle.example.test:1521:XE",
+        "configurationType": "MANUAL",
+        "type": "dev",
+        "provider-properties": {
+          "@dbeaver-sid-service@": "SID"
+        },
+        "auth-model": "oracle_native"
+      }
+    },
+    "oracle-service": {
+      "provider": "oracle",
+      "driver": "oracle_thin",
+      "name": "Oracle Service Name",
+      "save-password": true,
+      "configuration": {
+        "host": "oracle.example.test",
+        "port": "1521",
+        "database": "FREEPDB1",
+        "url": "jdbc:oracle:thin:@//oracle.example.test:1521/FREEPDB1",
+        "configurationType": "MANUAL",
+        "type": "dev",
+        "provider-properties": {
+          "@dbeaver-sid-service@": "SERVICE"
+        },
+        "auth-model": "oracle_native"
+      }
+    },
+    "firebird-file": {
+      "provider": "jaybird",
+      "driver": "jaybird",
+      "name": "Firebird File",
+      "save-password": true,
+      "configuration": {
+        "host": "firebird.example.test",
+        "port": "3050",
+        "database": "/var/lib/firebird/data/app.fdb",
+        "url": "jdbc:firebirdsql://firebird.example.test:3050//var/lib/firebird/data/app.fdb",
+        "configurationType": "MANUAL",
+        "type": "dev",
+        "auth-model": "native"
+      }
+    },
+    "postgres-no-saved-password": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "Postgres Without Saved Password",
+      "save-password": false,
+      "configuration": {
+        "host": "db.internal.test",
+        "port": "5432",
+        "database": "app",
+        "url": "jdbc:postgresql://db.internal.test:5432/app",
+        "configurationType": "MANUAL",
+        "type": "dev",
+        "auth-model": "native"
+      }
+    }
+  }
+}

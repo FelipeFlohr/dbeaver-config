@@ -66,6 +66,18 @@ class DBeaverDriverConfigTest {
     @Test
     @SetSystemProperty(key = "os.name", value = "Linux")
     @SetSystemProperty(key = "user.home", value = TEST_HOME)
+    void defaultConfigCanCarryTheDbeaverHome() {
+        Path home = Path.of(TEST_HOME, "dbeaver");
+
+        DBeaverDriverConfig config = DBeaverDriverConfig.ofDefaultWithDbeaverHome(home);
+
+        assertEquals(home, config.getDbeaverHomePath());
+        assertEquals(DBeaverDriverConfig.ofDefault().getDriversFilePath(), config.getDriversFilePath());
+    }
+
+    @Test
+    @SetSystemProperty(key = "os.name", value = "Linux")
+    @SetSystemProperty(key = "user.home", value = TEST_HOME)
     void hasNoDBeaverHomeByDefault() {
         DBeaverDriverConfig config = DBeaverDriverConfig.ofDefault();
 

@@ -42,6 +42,36 @@ public class DBeaverDriverDefinition {
     private boolean custom;
     private List<DBeaverDriverLibrary> libraries = new ArrayList<>();
 
+    public DBeaverDriverDefinition copy() {
+        return new DBeaverDriverDefinition(
+                id,
+                name,
+                driverClassName,
+                sampleUrl,
+                port,
+                defaultDatabase,
+                defaultUser,
+                description,
+                custom,
+                new ArrayList<>(libraries)
+        );
+    }
+
+    public DBeaverDriverDefinition overriddenBy(DBeaverDriverDefinition override) {
+        return new DBeaverDriverDefinition(
+                id,
+                firstNonNull(override.name, name),
+                firstNonNull(override.driverClassName, driverClassName),
+                firstNonNull(override.sampleUrl, sampleUrl),
+                firstNonNull(override.port, port),
+                firstNonNull(override.defaultDatabase, defaultDatabase),
+                firstNonNull(override.defaultUser, defaultUser),
+                firstNonNull(override.description, description),
+                custom || override.custom,
+                new ArrayList<>(override.libraries.isEmpty() ? libraries : override.libraries)
+        );
+    }
+
     public List<Path> getResolvedJarPaths() {
         return libraries.stream()
                 .filter(DBeaverDriverLibrary::isJar)
@@ -60,5 +90,9 @@ public class DBeaverDriverDefinition {
                 .map(DBeaverDriverFile::getRawPath)
                 .distinct()
                 .toList();
+    }
+
+    private static @Nullable String firstNonNull(@Nullable String preferred, @Nullable String fallback) {
+        return preferred != null ? preferred : fallback;
     }
 }

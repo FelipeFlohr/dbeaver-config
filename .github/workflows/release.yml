@@ -42,6 +42,7 @@ jobs:
           MAVEN_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Promote pre-release to release
+        if: ${{ !contains(github.event.release.tag_name, '-') }}
         run: gh release edit "${{ github.event.release.tag_name }}" --prerelease=false
         env:
           GH_TOKEN: ${{ github.token }}

@@ -23,4 +23,11 @@ public class DBeaverDrivers {
     public boolean isEmpty() {
         return providers.isEmpty();
     }
+
+    public DBeaverDrivers mergedWith(DBeaverDrivers overrides) {
+        Map<String, DBeaverDriverProvider> merged = new LinkedHashMap<>();
+        providers.forEach((id, provider) -> merged.put(id, provider.copy()));
+        overrides.getProviders().forEach((id, override) -> merged.merge(id, override.copy(), DBeaverDriverProvider::mergedWith));
+        return new DBeaverDrivers(merged);
+    }
 }
